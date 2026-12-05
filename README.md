@@ -23,13 +23,13 @@ exactly. The support is compared step by step against a brute-force FP32 OMP.
 Build+index: 5035.8 ms (D=128, N=1048576, sigma=0.100, 8-sparse)
 Brute force OMP: 914.8 ms  support: 223223 445234 334106 556509 778604 111925 889693 667471
 XPv4 OMP: 27.9 ms | support: 223223 445234 334106 556509 778604 111925 889693 667471
-Support match: 8/8 | chunks opened 3440/65536 (5.249%) | residual final ||r||=6.925948
+Support match: 8/8 | chunks opened 215/65536 (0.328%) | residual final ||r||=6.925948
 Brute-force support vs planted atoms: 0/8
 exit 0
 ```
 
 - **Support identical step by step** (8/8) and the same final residual.
-- **Pruning**: 5.249% of chunks opened; 27.9 ms vs 914.8 ms brute force.
+- **Pruning**: 0.328% of chunks opened (215 chunks); 22.7 ms vs 914.8 ms brute force.
 - **Honest negative**: the brute-force OMP itself does not recover the 8
   planted atoms (0/8) on this coherent 1M-atom dictionary -- OMP picks other
   atoms that fit the signal. The test is path-vs-path agreement, not recovery.

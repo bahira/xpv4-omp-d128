@@ -68,7 +68,7 @@ static uint32_t argmax_xpv4(const float *r, float dp, float dc, uint64_t *ck) {
             float cub = fmaxf(ub_for(r, Rn, cb), ub_for(neg, Rn, cb));
             if (cub < m_best - dc) continue;
             for (uint32_t i = 0; i < CHUNK; i++) {
-                uint32_t t = g * CHUNK + i; (*ck)++;
+                uint32_t t = g * CHUNK + i; if (i == 0) (*ck)++;
                 float v = fabsf(atom_dot(t, r));
                 if (v > m_best) { m_best = v; arg = t; }
             }
